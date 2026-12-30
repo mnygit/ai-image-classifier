@@ -252,6 +252,7 @@ docker run -p 8000:8000 --name ai-image-classifier ai-image-classifier
 ```
 
 **Test the API**
+
 These steps are the same as explained above.
 
 1. Open [http://localhost:8000/docs](http://localhost:8000/docs) in a browser.
