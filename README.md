@@ -9,9 +9,7 @@ This project adds to efforts to identify AI-generated images by using Convolutio
 
 ## Dataset
 
-This project uses the [CIFAKE dataset](https://www.kaggle.com/datasets/birdy654/cifake-real-and-ai-generated-synthetic-images), downloaded from Kaggle. 
-
-The real images originate from CIFAR-10 by Krizhevsky and Hinton (2009). The AI-generated images are from the CIFAKE research by Bird and Lotfi (2024).
+The project uses the [CIFAKE dataset](https://www.kaggle.com/datasets/birdy654/cifake-real-and-ai-generated-synthetic-images), downloaded from Kaggle. 
 
 The dataset contains 120,000 RGB images, each 32 × 32 pixels in size.
 
@@ -38,7 +36,7 @@ The analysis included:
 - **Pixel Value Range:** Confirmed that both classes contained pixel values ranging from 0 to 255.
 - **Feature Importance Analysis:** Used Grad-CAM to visualize image regions that influenced the model's REAL and FAKE predictions.
 
-See [Section 3: Exploratory Data Analysis](NOTEBOOK_LINK) for more details.
+See the [jupyter notebook](https://github.com/mnygit/ai-image-classifier/blob/master/notebooks/image_classifier.ipynb), section 3: Exploratory Data Analysis for more details.
 
 ## Model Training and Evaluation
 
@@ -68,10 +66,10 @@ The final TunedCNN model was evaluated using the following metrics:
 
 ## Project Structure
 
+```text
 ai-image-classifier/
-├── data/
-│   ├── train/
-│   └── test/
+├── data/ 
+│   └── .gitkeep
 ├── docs/
 │   └── project_architecture_light.png
 ├── models/
@@ -92,10 +90,11 @@ ai-image-classifier/
 ├── serve.py
 ├── train.py
 └── uv.lock
+```
 
 ## Project Architecture
 
-![Project Architecture](docs/project_architecture_light.png)
+<img src="docs/project_architecture_light.png" alt="Project Architecture" width="700">
 
 
 ## Environment Setup
@@ -111,13 +110,13 @@ cd ai-image-classifier
 
 If uv is not already installed, use the command for your operating system below.
 
-**macOS (Homebrew)**
+**macOS**
 
 ```bash
 brew install uv
 ```
 
-**Windows (WinGet)**
+**Windows**
 
 ```powershell
 winget install --id=astral-sh.uv -e
@@ -146,18 +145,23 @@ uv sync
 Follow these steps to train the model.
 
 **Step 1. Download the training data**
+
 Download the [CIFAKE dataset from Kaggle](https://www.kaggle.com/datasets/birdy654/cifake-real-and-ai-generated-synthetic-images) as a zip file.
 
 **Step 2. Add training data to project data folder**
+
 Unzip the downloaded dataset. Only copy the `train` folder into this project's `data` folder. The structure should look like this:
 
+```text
 data/
 ├── .gitkeep
 └── train/
     ├── FAKE/
     └── REAL/ 
+```
 
 **Step 3. Run the train.py file**
+
 Open terminal in the project and run:
 
    ```bash
@@ -166,6 +170,7 @@ Open terminal in the project and run:
 
 Wait for training to finish. The training and validation losses appear in the terminal. The trained model is saved to `models/model.pth`. 
 
+
 **Step 4. Test model with the REAL and FAKE sample images**
 
 Run `predict.py` with the REAL sample image:
@@ -173,6 +178,7 @@ Run `predict.py` with the REAL sample image:
    ```bash
    uv run python predict.py sample_images/sample_real.jpg
    ```
+
 
 Run `predict.py` with the FAKE sample image:
 
@@ -186,10 +192,9 @@ Each command displays the model's prediction (REAL or FAKE) and its confidence s
 
 The trained CNN model is served through FastAPI and has two endpoints:
 
-- **GET /health:** Checks whether the API is running.
-- **POST /predict:** Accepts an image and returns the predicted class (REAL or FAKE) with a confidence score.
+- `GET /health` checks whether the API is running.
+- `POST /predict`accepts an image and returns the predicted class (REAL or FAKE) with a confidence score.
 
-The API also provides documentation through Swagger UI.
 
 ### Running the project locally
 
@@ -199,9 +204,7 @@ Start the FastAPI application
 uv run uvicorn serve:app --reload
 ```
 
-Open the API documentation
-
-Open [http://localhost:8000/docs](http://localhost:8000/docs) in a browser.
+In your browser, open the API documentation through Swagger using this link: [http://localhost:8000/docs](http://localhost:8000/docs).
 
 **Test the health endpoint**
 
@@ -214,7 +217,7 @@ Open [http://localhost:8000/docs](http://localhost:8000/docs) in a browser.
 
 1. Expand the `POST /predict` endpoint.
 2. Select **Try it out**.
-3. In this project, locate the `sample_images/` folder. You will need to upload one of the two sample images at a time to test:
+3. In this project, locate the `sample_images/` folder and expand. You will need to upload one of the two sample images at a time to test:
    - `sample_fake.jpg`
    - `sample_real.jpg`
 4. Select **Execute** to submit the image.
