@@ -168,7 +168,7 @@ Open terminal in the project and run:
    uv run python train.py
    ```
 
-Wait for training to finish. The training and validation losses appear in the terminal. The trained model is saved to `models/model.pth`. 
+Model training takes a few minutes to complete as the model is trained for five (5) epochs. When training is done, the training and validation losses appear in the terminal. The trained model is saved to `models/model.pth`. 
 
 
 **Step 4. Test model with the REAL and FAKE sample images**
@@ -176,15 +176,28 @@ Wait for training to finish. The training and validation losses appear in the te
 Run `predict.py` with the REAL sample image:
 
    ```bash
-   uv run python predict.py sample_images/sample_real.jpg
+   uv run python predict.py 
    ```
+
+When prompted, enter the image path:
+
+```text
+Enter the image path: sample_images/sample_real.jpg
+```
 
 
 Run `predict.py` with the FAKE sample image:
 
    ```bash
-   uv run python predict.py sample_images/sample_fake.jpg
+   uv run python predict.py 
    ```
+
+
+   When prompted, enter the image path:
+
+```text
+Enter the image path: sample_images/sample_fake.jpg
+```
 
 Each command displays the model's prediction (REAL or FAKE) and its confidence score.
        
@@ -193,7 +206,7 @@ Each command displays the model's prediction (REAL or FAKE) and its confidence s
 The trained CNN model is served through FastAPI and has two endpoints:
 
 - `GET /health` checks whether the API is running.
-- `POST /predict`accepts an image and returns the predicted class (REAL or FAKE) with a confidence score.
+- `POST /predict` accepts an image and returns the predicted class (REAL or FAKE) with a confidence score.
 
 
 ### Running the project locally
@@ -217,12 +230,12 @@ In your browser, open the API documentation through Swagger using this link: [ht
 
 1. Expand the `POST /predict` endpoint.
 2. Select **Try it out**.
-3. In this project, locate the `sample_images/` folder and expand. You will need to upload one of the two sample images at a time to test:
+3. In this project, locate the `sample_images/` folder and expand. You will need to upload one image at a time using the Choose File field to test: 
    - `sample_fake.jpg`
    - `sample_real.jpg`
 4. Select **Execute** to submit the image.
 5. Review the prediction and confidence score in the response.
-6. To test the second image, select **Clear**, upload the image and select **Execute**. The previous image may still appear in the file field, but selecting the new image replaces it.
+6. To test the second image, select **Clear** and **Reset**. Upload the image and click **Execute**. The previous image may still appear in the file field, but selecting the new image replaces it.
 
 ## Run with Docker
 
@@ -239,6 +252,7 @@ docker run -p 8000:8000 --name ai-image-classifier ai-image-classifier
 ```
 
 **Test the API**
+These steps are the same as explained above.
 
 1. Open [http://localhost:8000/docs](http://localhost:8000/docs) in a browser.
 2. Expand `GET /health`, select **Try it out**, then **Execute**. Confirm the response shows `{"status": "ok"}`.
