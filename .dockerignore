@@ -1,0 +1,9 @@
+data/
+notebooks/
+.git/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.env
+train.py
